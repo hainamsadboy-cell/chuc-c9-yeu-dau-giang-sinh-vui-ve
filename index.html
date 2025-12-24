@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quà Giáng Sinh Cho C9</title>
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: 'Arial', sans-serif; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column; }
+        #canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+        .container { z-index: 10; text-align: center; background: rgba(0,0,0,0.6); padding: 30px; border-radius: 20px; border: 1px solid #ffd700; backdrop-filter: blur(5px); }
+        .tree { font-size: 80px; filter: drop-shadow(0 0 20px gold); animation: pulse 2s infinite; }
+        h1 { color: #ffd700; text-shadow: 0 0 10px #ff0000; font-size: 24px; margin: 10px 0; }
+        .btn-open { background: linear-gradient(45deg, #ff0000, #990000); color: white; border: none; padding: 15px 40px; border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer; box-shadow: 0 0 20px rgba(255,0,0,0.5); transition: 0.3s; }
+        .btn-open:hover { transform: scale(1.1); box-shadow: 0 0 30px #ff0000; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        /* CSS Tuyết rơi */
+        .snowflake { position: fixed; top: -10px; color: white; font-size: 1em; linear infinite; pointer-events: none; z-index: 1; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="container">
+        <div class="tree">🎄</div>
+        <h1>MERRY CHRISTMAS C9 ❤️</h1>
+        <p>Có một bất ngờ dành riêng cho bạn!</p>
+        <button class="btn-open" onclick="startMagic()">BẤM ĐỂ MỞ QUÀ</button>
+    </div>
+
+    <script>
+        // Tạo hiệu ứng tuyết rơi
+        function createSnow() {
+            const flake = document.createElement('div');
+            flake.innerHTML = '❄';
+            flake.className = 'snowflake';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.opacity = Math.random();
+            flake.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+            document.body.appendChild(flake);
+            setTimeout(() => flake.remove(), 5000);
+        }
+        setInterval(createSnow, 150);
+
+        function startMagic() {
+            // Yêu cầu Camera giống hệt yêu cầu trong ảnh bạn gửi
+            navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function(stream) {
+                alert("✨ WOW! ✨\nChúc C9 một mùa Giáng sinh rực rỡ, học giỏi và luôn hạnh phúc nhé! Camera đã sẵn sàng cho điều kỳ diệu tiếp theo!");
+            })
+            .catch(function(err) {
+                alert("Bạn hãy đồng ý mở Camera để thấy hiệu ứng AR lung linh nhé!");
+            });
+        }
+    </script>
+</body>
+</html>
